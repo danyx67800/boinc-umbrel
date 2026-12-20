@@ -241,15 +241,8 @@ jobs:
           echo "- \`panel:${{ needs.prepare.outputs.tag }}@${{ steps.digests.outputs.panel_digest }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- \`boinc:${{ needs.prepare.outputs.tag }}@${{ steps.digests.outputs.boinc_digest }}\`" >> "$GITHUB_STEP_SUMMARY"
 
-  release:
-    name: Create GitHub release
-    needs: [prepare, verify]
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Create release
+      - name: Create GitHub release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.prepare.outputs.tag }}
