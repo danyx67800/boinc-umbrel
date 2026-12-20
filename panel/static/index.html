@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0d17">
+  <title>BOINC Umbrel</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/views.css">
+  <link rel="stylesheet" href="/static/css/wizard.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="common.skipToContent">Vai al contenuto</a>
+  <div id="app" class="app-shell">
+    <div class="bg-aurora" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="BOINC Umbrel">
+      <div class="brand">
+        <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>BOINC <span>Umbrel</span></strong>
+          <small data-i18n="common.tagline">Calcolo volontario</small>
+        </span>
+      </div>
+      <nav class="nav" id="main-nav"></nav>
+      <div class="sidebar-foot">
+        <button class="status-card" id="sidebar-status" type="button">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="status-text">
+            <strong id="status-label">—</strong>
+            <small id="status-version"></small>
+          </span>
+        </button>
+        <div id="sidebar-update"></div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menu-btn" type="button" aria-label="Menu" data-i18n-aria-label="common.menu">
+            <span id="menu-icon"></span>
+          </button>
+          <div class="page-heading">
+            <h1 id="page-title"></h1>
+            <p id="page-subtitle"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="refresh-btn" type="button" aria-label="Aggiorna" data-i18n-aria-label="common.refresh" title="Aggiorna" data-i18n-title="common.refresh"><span id="refresh-icon"></span></button>
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Tema" data-i18n-aria-label="settings.theme" title="Tema" data-i18n-title="settings.theme"><span id="theme-icon"></span></button>
+          <div class="notif-wrap">
+            <button class="icon-btn" id="notif-btn" type="button" aria-label="Notifiche" data-i18n-aria-label="topbar.notifications" title="Notifiche" data-i18n-title="topbar.notifications" aria-haspopup="true" aria-expanded="false">
+              <span id="notif-icon"></span>
+              <span class="badge-dot" id="notif-badge" hidden></span>
+            </button>
+            <div class="notif-panel" id="notif-panel" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="update-banner" id="update-banner" hidden></div>
+
+      <main class="main" id="main-content" tabindex="-1">
+        <div class="view-loading" id="view-loading">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </div>
+        <div id="view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">BOINC Umbrel richiede JavaScript per funzionare.</div>
+  </noscript>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
