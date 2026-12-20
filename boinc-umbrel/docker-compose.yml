@@ -1,0 +1,47 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: boinc-umbrel_panel_1
+      APP_PORT: 8080
+
+  boinc:
+    image: ghcr.io/danyx67800/boinc-umbrel/boinc:v0.1.0@sha256:44f1b1bed03c7916944aa4a5e18ac9dea33b19dc507b1f40f806867b7d77d976
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - "BOINC_GUI_RPC_PASSWORD=${APP_BOINC_UMBREL_RPC_PASSWORD}"
+      - "BOINC_CMD_LINE_OPTIONS=--allow_remote_gui_rpc"
+    volumes:
+      - ${APP_DATA_DIR}/data/boinc:/var/lib/boinc
+
+  panel:
+    image: ghcr.io/danyx67800/boinc-umbrel/panel:v0.1.0@sha256:d5cd9aa25310e9ef818a61d5bb5d670c269e88382b0d4dd0d5497179ae8cd259
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - boinc
+    environment:
+      - "BOINC_RPC_HOST=boinc"
+      - "BOINC_RPC_PORT=31416"
+      - "BOINC_RPC_PASSWORD=${APP_BOINC_UMBREL_RPC_PASSWORD}"
+      - "APP_VERSION=${APP_VERSION:-0.1.0}"
+      - "GITHUB_REPO=danyx67800/boinc-umbrel"
+      - "PANEL_DATA_DIR=/data"
+      - "BOINC_DATA_DIR=/boinc-data"
+    volumes:
+      - ${APP_DATA_DIR}/data/panel:/data
+      - ${APP_DATA_DIR}/data/boinc:/boinc-data

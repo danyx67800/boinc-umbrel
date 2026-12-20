@@ -1,0 +1,32 @@
+manifestVersion: 1
+id: boinc-umbrel
+category: automation
+name: BOINC Umbrel
+version: "0.1.0"
+tagline: Calcolo volontario BOINC gestito dal browser
+description: >-
+  Client BOINC completo per UmbrelOS. Fai girare progetti di calcolo volontario
+  come Einstein@Home, Rosetta@home e World Community Grid sul tuo server e
+  gestisci tutto da un pannello web moderno: wizard di configurazione guidato,
+  dashboard con crediti e grafici CPU/RAM, gestione di progetti e task, limiti di
+  risorse e temperatura, supporto GPU, log, notifiche, temi, italiano/inglese,
+  esportazione configurazione e aggiornamenti OTA da GitHub.
+developer: danyx67800
+website: https://github.com/danyx67800/boinc-umbrel
+dependencies: []
+repo: https://github.com/danyx67800/boinc-umbrel
+support: https://github.com/danyx67800/boinc-umbrel/issues
+port: 31415
+gallery:
+  - https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/gallery/01-dashboard.png
+  - https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/gallery/02-projects.png
+  - https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/gallery/03-resources.png
+  - https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/gallery/04-settings.png
+  - https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/gallery/05-tasks.png
+releaseNotes: ""
+path: ""
+icon: https://raw.githubusercontent.com/danyx67800/boinc-umbrel/main/assets/icon.png
+permissions:
+  - GPU
+submitter: danyx67800
+submission: https://github.com/danyx67800/boinc-umbrel
