@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local runtime data and secrets
+.env
+.env.*
+boinc-umbrel/data/boinc/*
+!boinc-umbrel/data/boinc/.gitkeep
+boinc-umbrel/data/panel/*
+!boinc-umbrel/data/panel/.gitkeep
+boinc-umbrel/data/secrets/*
+!boinc-umbrel/data/secrets/.gitkeep
+panel/data/state.json
+*.log
+
+# Freebuff local metadata
+.freebuff/
