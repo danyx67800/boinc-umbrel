@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (ruff + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            panel/requirements.txt
+            panel/requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r panel/requirements-dev.txt
+
+      - name: Lint Python
+        run: ruff check panel scripts
+
+      - name: Run tests
+        run: python -m pytest panel/tests -q
+
+  frontend:
+    name: Frontend (syntax + i18n + icons)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check frontend
+        run: node scripts/check_frontend.mjs
+
+  umbrel:
+    name: Umbrel package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install official Umbrel app linter
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/umbrel-lint
+          curl -fsSL "https://raw.githubusercontent.com/getumbrel/umbrel-apps/f55fee9686035c67cc419f00e643879cfbdbd23e/.tools/lint-apps.mjs" \
+            -o /tmp/umbrel-lint/lint-apps.mjs
+          npm install --prefix /tmp/umbrel-lint yaml@2.9.1 --no-save --no-audit --no-fund
+
+      - name: Lint Umbrel app and verify images
+        run: UMBREL_APP_LINT_ROOT="$GITHUB_WORKSPACE" node /tmp/umbrel-lint/lint-apps.mjs boinc-umbrel --check-images
+
+      - name: Check shell scripts
+        run: |
+          set -euo pipefail
+          bash -n boinc-umbrel/exports.sh
+          bash -n boinc-umbrel/hooks/pre-start
+          test -x boinc-umbrel/hooks/pre-start
+          test ! -x boinc-umbrel/exports.sh
+
+      - name: Validate docker-compose.yml
+        run: |
+          set -euo pipefail
+          # app_proxy non ha image nel compose dell'app: Umbrel la inietta a runtime.
+          cat > /tmp/app-proxy-override.yml <<'EOF'
+          services:
+            app_proxy:
+              image: ghcr.io/getumbrel/app-proxy:1.0.0
+          EOF
+          APP_DATA_DIR=/tmp/umbrel-app-data \
+          APP_BOINC_UMBREL_RPC_PASSWORD=test-password \
+          APP_VERSION=0.1.0 \
+          docker compose -f boinc-umbrel/docker-compose.yml -f /tmp/app-proxy-override.yml config -q
+          echo "Compose valido"
