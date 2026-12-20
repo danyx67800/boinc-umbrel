@@ -1,0 +1,10 @@
+#!/bin/bash
+# Prepare persistent directories with the ownership used by the containers.
+# Umbrel runs hooks as root before the app containers start.
+set -euo pipefail
+
+DATA_ROOT="${APP_DATA_ROOT:-${APP_DIR}/data}"
+
+install -d -m 750 -o 1000 -g 1000 "${DATA_ROOT}/boinc"
+install -d -m 750 -o 1000 -g 1000 "${DATA_ROOT}/panel"
+install -d -m 700 -o 0 -g 0 "${DATA_ROOT}/secrets"
