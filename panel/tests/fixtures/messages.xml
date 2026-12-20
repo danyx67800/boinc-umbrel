@@ -1,0 +1,373 @@
+<boinc_gui_rpc_reply>
+<msgs>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>1</seqno>
+ <body><![CDATA[
+cc_config.xml not found - using defaults
+]]></body>
+ <time>1797792857</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>2</seqno>
+ <body><![CDATA[
+Starting BOINC client version 8.0.4 for aarch64-unknown-linux-gnu
+]]></body>
+ <time>1797792857</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>3</seqno>
+ <body><![CDATA[
+log flags: file_xfer, sched_ops, task
+]]></body>
+ <time>1797792857</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>4</seqno>
+ <body><![CDATA[
+Libraries: libcurl/8.12.1 OpenSSL/3.4.1 zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 librtmp/2.3 OpenLDAP/2.6.9
+]]></body>
+ <time>1797792857</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>5</seqno>
+ <body><![CDATA[
+Data directory: /var/lib/boinc
+]]></body>
+ <time>1797792857</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>6</seqno>
+ <body><![CDATA[
+No usable GPUs found
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>7</seqno>
+ <body><![CDATA[
+Creating new client state file
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>8</seqno>
+ <body><![CDATA[
+libc:  version 2.41
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>9</seqno>
+ <body><![CDATA[
+Computer name: 24b7580d568c
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>10</seqno>
+ <body><![CDATA[
+Processor: 4 ARM  [Impl 0x61 Arch 8 Variant 0x0 Part 0x000 Rev 0]
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>11</seqno>
+ <body><![CDATA[
+Processor features: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>12</seqno>
+ <body><![CDATA[
+OS: Linux Ubuntu: Ubuntu 25.04 [6.8.0-117-generic|libc 2.41]
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>13</seqno>
+ <body><![CDATA[
+Memory: 5.77 GB physical, 0 bytes virtual
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>14</seqno>
+ <body><![CDATA[
+Disk: 18.33 GB total, 17.13 GB free
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>15</seqno>
+ <body><![CDATA[
+Local time is UTC +0 hours
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>16</seqno>
+ <body><![CDATA[
+Config: GUI RPC allowed from any host
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>17</seqno>
+ <body><![CDATA[
+Config: GUI RPCs allowed from:
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>18</seqno>
+ <body><![CDATA[
+127.0.0.1
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>19</seqno>
+ <body><![CDATA[
+No general preferences found - using defaults
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>20</seqno>
+ <body><![CDATA[
+Computing preferences:
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>21</seqno>
+ <body><![CDATA[
+-  When computer is in use
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>22</seqno>
+ <body><![CDATA[
+-     'In use' means mouse/keyboard input in last 3.00 minutes
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>23</seqno>
+ <body><![CDATA[
+-     don't use GPU
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>24</seqno>
+ <body><![CDATA[
+-     Use at most 100% of the CPU time
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>25</seqno>
+ <body><![CDATA[
+-     suspend if non-BOINC CPU load exceeds 25%
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>26</seqno>
+ <body><![CDATA[
+-     max memory usage: 2.89 GB
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>27</seqno>
+ <body><![CDATA[
+-  When computer is not in use
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>28</seqno>
+ <body><![CDATA[
+-     max CPUs used: 4
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>29</seqno>
+ <body><![CDATA[
+-     Use at most 100% of the CPU time
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>30</seqno>
+ <body><![CDATA[
+-     suspend if non-BOINC CPU load exceeds 50%
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>31</seqno>
+ <body><![CDATA[
+-     max memory usage: 5.20 GB
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>32</seqno>
+ <body><![CDATA[
+-  Suspend if running on batteries
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>33</seqno>
+ <body><![CDATA[
+-  Store at least 0.10 days of work
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>34</seqno>
+ <body><![CDATA[
+-  Store up to an additional 0.50 days of work
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>35</seqno>
+ <body><![CDATA[
+-  max disk usage: 16.50 GB
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>36</seqno>
+ <body><![CDATA[
+-  (to change preferences, visit a project web site or select 'Options / Computing preferences...' in the Manager)
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>37</seqno>
+ <body><![CDATA[
+Setting up project and slot directories
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>38</seqno>
+ <body><![CDATA[
+Checking active tasks
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>39</seqno>
+ <body><![CDATA[
+Setting up GUI RPC socket
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>40</seqno>
+ <body><![CDATA[
+Checking presence of 0 project files
+]]></body>
+ <time>1797792858</time>
+</msg>
+<msg>
+ <project></project>
+ <pri>1</pri>
+ <seqno>41</seqno>
+ <body><![CDATA[
+This computer is not attached to any projects
+]]></body>
+ <time>1797792858</time>
+</msg>
+</msgs>
+</boinc_gui_rpc_reply>

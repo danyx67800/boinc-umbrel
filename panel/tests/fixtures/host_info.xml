@@ -1,0 +1,28 @@
+<boinc_gui_rpc_reply>
+<host_info>
+    <timezone>0</timezone>
+    <domain_name>24b7580d568c</domain_name>
+    <ip_addr>172.17.0.2</ip_addr>
+    <host_cpid>29308085c15baaffd87184d57633adab</host_cpid>
+    <p_ncpus>4</p_ncpus>
+    <p_vendor>ARM</p_vendor>
+    <p_model> [Impl 0x61 Arch 8 Variant 0x0 Part 0x000 Rev 0]</p_model>
+    <p_features>fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres</p_features>
+    <p_fpops>1000000000.000000</p_fpops>
+    <p_iops>1000000000.000000</p_iops>
+    <p_membw>1000000000.000000</p_membw>
+    <p_calculated>1797792857.622293</p_calculated>
+    <p_vm_extensions_disabled>0</p_vm_extensions_disabled>
+    <m_nbytes>6198624256.000000</m_nbytes>
+    <m_cache>-1.000000</m_cache>
+    <m_swap>0.000000</m_swap>
+    <d_total>19682557952.000000</d_total>
+    <d_free>18396299264.000000</d_free>
+    <os_name>Linux Ubuntu</os_name>
+    <os_version>Ubuntu 25.04 [6.8.0-117-generic|libc 2.41]</os_version>
+    <n_usable_coprocs>0</n_usable_coprocs>
+    <wsl_available>0</wsl_available>
+    <coprocs>
+    </coprocs>
+</host_info>
+</boinc_gui_rpc_reply>
