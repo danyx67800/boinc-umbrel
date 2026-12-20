@@ -1,0 +1,267 @@
+name: Publish images
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versione senza la v iniziale (es. 0.1.0)"
+        required: true
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAMESPACE: ghcr.io/danyx67800/boinc-umbrel
+  # Immagini ufficiali boinc/client bloccate per digest (amd64 = latest, arm64 = arm64v8).
+  BOINC_AMD64_DIGEST: sha256:a9629c767fcaab695401a2a4a6a34befe087f6cc59a41c51539531eff645e6e2
+  BOINC_ARM64_DIGEST: sha256:2031746369792456c0cb03809a4f10d019c516504e23b1ccb649ba518261e0b4
+
+jobs:
+  prepare:
+    name: Prepare version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      panel_exists: ${{ steps.check.outputs.panel_exists }}
+      boinc_exists: ${{ steps.check.outputs.boinc_exists }}
+    steps:
+      - name: Resolve version and tag
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="${INPUT_VERSION#v}"
+            TAG="v${VERSION}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+            echo "Versione non valida: $VERSION (atteso semver, es. 0.1.0)" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Versione: $VERSION, tag: $TAG"
+
+      - name: Check existing images
+        id: check
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
+          for name in panel boinc; do
+            if docker buildx imagetools inspect "${IMAGE_NAMESPACE}/${name}:${TAG}" >/dev/null 2>&1; then
+              echo "${name}_exists=true" >> "$GITHUB_OUTPUT"
+              echo "${name}:${TAG} esiste già: build saltata"
+            else
+              echo "${name}_exists=false" >> "$GITHUB_OUTPUT"
+              echo "${name}:${TAG} da pubblicare"
+            fi
+          done
+
+  panel:
+    name: Build panel (amd64 + arm64)
+    needs: prepare
+    if: needs.prepare.outputs.panel_exists != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push panel
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ./panel
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ env.IMAGE_NAMESPACE }}/panel:${{ needs.prepare.outputs.tag }}
+          build-args: |
+            APP_VERSION=${{ needs.prepare.outputs.version }}
+            VCS_REF=${{ github.sha }}
+          labels: |
+            org.opencontainers.image.version=${{ needs.prepare.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+      - name: Summary
+        run: |
+          echo "### Panel image" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Tag: \`${{ env.IMAGE_NAMESPACE }}/panel:${{ needs.prepare.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Digest: \`${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+
+  boinc:
+    name: Build BOINC multi-arch manifest
+    needs: prepare
+    if: needs.prepare.outputs.boinc_exists != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create and push BOINC manifest list
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          docker buildx imagetools create \
+            --tag "${IMAGE_NAMESPACE}/boinc:${TAG}" \
+            "docker.io/boinc/client@${BOINC_AMD64_DIGEST}" \
+            "docker.io/boinc/client@${BOINC_ARM64_DIGEST}"
+          docker buildx imagetools inspect "${IMAGE_NAMESPACE}/boinc:${TAG}" >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Verify images
+    needs: [prepare, panel, boinc]
+    if: >-
+      always() &&
+      needs.prepare.result == 'success' &&
+      (needs.panel.result == 'success' || needs.panel.result == 'skipped') &&
+      (needs.boinc.result == 'success' || needs.boinc.result == 'skipped')
+    runs-on: ubuntu-latest
+    outputs:
+      panel_digest: ${{ steps.digests.outputs.panel_digest }}
+      boinc_digest: ${{ steps.digests.outputs.boinc_digest }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Inspect and verify multi-arch manifests
+        id: digests
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          check_image() {
+            local name="$1"
+            local ref="${IMAGE_NAMESPACE}/${name}:${TAG}"
+            local raw
+            raw="$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')"
+            RAW="$raw" IMAGE_NAME="$name" python3 - <<'PY'
+          import json, os, sys
+          data = json.loads(os.environ["RAW"])
+          digest = data.get("digest", "")
+          platforms = {
+              f"{m.get('platform', {}).get('os')}/{m.get('platform', {}).get('architecture')}"
+              for m in data.get("manifests", [])
+          }
+          name = os.environ["IMAGE_NAME"]
+          if not digest.startswith("sha256:"):
+              sys.exit(f"{name}: digest mancante")
+          missing = {"linux/amd64", "linux/arm64"} - platforms
+          if missing:
+              sys.exit(f"{name}: piattaforme mancanti: {sorted(missing)} (trovate: {sorted(platforms)})")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"{name}_digest={digest}\n")
+          print(f"{name}: {digest} piattaforme={sorted(platforms)}")
+          PY
+          }
+          check_image panel
+          check_image boinc
+
+      - name: Check compose pins for tag releases
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+          PANEL_DIGEST: ${{ steps.digests.outputs.panel_digest }}
+          BOINC_DIGEST: ${{ steps.digests.outputs.boinc_digest }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, sys
+          tag = os.environ["TAG"]
+          compose = pathlib.Path("boinc-umbrel/docker-compose.yml").read_text(encoding="utf-8")
+          manifest = pathlib.Path("boinc-umbrel/umbrel-app.yml").read_text(encoding="utf-8")
+          expected_panel = f"ghcr.io/danyx67800/boinc-umbrel/panel:{tag}@{os.environ['PANEL_DIGEST']}"
+          expected_boinc = f"ghcr.io/danyx67800/boinc-umbrel/boinc:{tag}@{os.environ['BOINC_DIGEST']}"
+          errors = []
+          if expected_panel not in compose:
+              errors.append(f"docker-compose.yml non contiene {expected_panel}")
+          if expected_boinc not in compose:
+              errors.append(f"docker-compose.yml non contiene {expected_boinc}")
+          version = tag.lstrip("v")
+          if f'version: "{version}"' not in manifest:
+              errors.append(f'umbrel-app.yml non ha version: "{version}"')
+          if errors:
+              sys.exit("\n".join(errors))
+          PY
+
+      - name: Make GHCR packages public (best effort)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in "boinc-umbrel%2Fpanel" "boinc-umbrel%2Fboinc"; do
+            gh api --method PATCH "/users/danyx67800/packages/container/${pkg}" \
+              -f visibility=public >/dev/null 2>&1 || true
+          done
+
+      - name: Summary
+        run: |
+          echo "### Published images" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`panel:${{ needs.prepare.outputs.tag }}@${{ steps.digests.outputs.panel_digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`boinc:${{ needs.prepare.outputs.tag }}@${{ steps.digests.outputs.boinc_digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Create GitHub release
+    needs: [prepare, verify]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG già esistente"
+            exit 0
+          fi
+          NOTES=".github/release-notes/${TAG}.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$TAG" --verify-tag --title "BOINC Umbrel ${TAG}" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" --verify-tag --title "BOINC Umbrel ${TAG}" --generate-notes
+          fi
