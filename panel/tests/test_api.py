@@ -88,7 +88,8 @@ def test_project_catalog_from_client(client):
     assert set(by_name) == {"Einstein@Home", "Rosetta@home", "Asteroids@home"}
     assert by_name["Rosetta@home"]["category"] == "biology"
     assert by_name["Einstein@Home"]["category"] == "physics"
-    assert by_name["Asteroids@home"]["host_compatible"] is False  # no ARM64 build
+    # Asteroids@home has no ARM64 build in the fixture: compatibility depends on host arch.
+    assert by_name["Asteroids@home"]["host_compatible"] is (data["host_arch"] == "x64")
     assert "Linux ARM64" in by_name["Rosetta@home"]["platform_labels"]
     assert "GPU" in by_name["Einstein@Home"]["platform_labels"]
     assert by_name["Asteroids@home"]["description"]
